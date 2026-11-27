@@ -357,11 +357,6 @@ def reconcile(controller_unloads, cloud_unloads, fields, trucks):
     cloud_only = cloud_by_id.keys() - controller_by_id.keys()
 
     # Find clock offset pattern, if any
-    clock_offsets = {
-        get_clock_offset(controller_by_id[record_id], cloud_by_id[record_id])
-        for record_id in matched_ids
-    }
-
     clock_offsets = [
         get_clock_offset(controller_by_id[record_id], cloud_by_id[record_id])
         for record_id in matched_ids
